@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Log In — StudyFlow AI</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: { primary: "#2563eb", secondary: "#1e40af", accent: "#60a5fa" } } } };
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Poppins', sans-serif; }
+</style>
+</head>
+<body class="bg-gradient-to-b from-blue-50 to-white min-h-screen flex items-center justify-center px-4 py-12">
+
+  <div class="w-full max-w-md">
+    <a href="index.html" class="flex items-center justify-center gap-2 font-display font-bold text-xl text-secondary mb-8">
+      <span class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center text-sm">SF</span>
+      StudyFlow <span class="text-primary">AI</span>
+    </a>
+
+    <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-8">
+      <h1 class="font-display text-2xl font-bold text-gray-900 text-center">Welcome back</h1>
+      <p class="text-center text-gray-500 text-sm mt-2">Log in to continue to your dashboard.</p>
+
+      <div id="formMessage" class="hidden mt-5 text-sm rounded-lg px-4 py-3"></div>
+
+      <form id="loginForm" class="mt-6 space-y-5" novalidate>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition" />
+          <p class="error-text hidden text-red-500 text-xs mt-1"></p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
+          <input type="password" id="password" name="password" placeholder="Your password"
+            class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition" />
+          <p class="error-text hidden text-red-500 text-xs mt-1"></p>
+        </div>
+
+        <button type="submit" id="submitBtn"
+          class="w-full bg-primary hover:bg-secondary text-white font-semibold py-3 rounded-lg transition shadow-md hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed">
+          Log In
+        </button>
+      </form>
+
+      <p class="text-center text-sm text-gray-500 mt-6">
+        Don't have an account? <a href="signup.html" class="text-primary font-medium hover:underline">Sign up now</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    const form = document.getElementById("loginForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const formMessage = document.getElementById("formMessage");
+
+    function showFieldError(id, message) {
+      const input = document.getElementById(id);
+      const errorEl = input.parentElement.querySelector(".error-text");
+      input.classList.add("border-red-400");
+      errorEl.textContent = message;
+      errorEl.classList.remove("hidden");
+    }
+
+    function clearFieldErrors() {
+      document.querySelectorAll(".error-text").forEach(el => { el.classList.add("hidden"); el.textContent = ""; });
+      document.querySelectorAll("input").forEach(el => el.classList.remove("border-red-400"));
+    }
+
+    function showFormMessage(text, type) {
+      formMessage.textContent = text;
+      formMessage.classList.remove("hidden", "bg-red-50", "text-red-700", "bg-green-50", "text-green-700");
+      formMessage.classList.add(type === "error" ? "bg-red-50" : "bg-green-50", type === "error" ? "text-red-700" : "text-green-700");
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearFieldErrors();
+      formMessage.classList.add("hidden");
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      let hasError = false;
+      if (!email || !isValidEmail(email)) { showFieldError("email", "Enter a valid email address"); hasError = true; }
+      if (!password) { showFieldError("password", "Password is required"); hasError = true; }
+      if (hasError) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Logging in...";
+
+      try {
+        const { ok, data } = await apiPost("/login", { email, password });
+
+        if (!ok) {
+          showFormMessage(data.message || (data.errors ? data.errors.join(", ") : "Login failed"), "error");
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Log In";
+          return;
+        }
+
+        saveSession(data.token, data.user);
+        showFormMessage("Login successful! Redirecting...", "success");
+        setTimeout(() => { window.location.href = "dashboard.html"; }, 1000);
+      } catch (err) {
+        showFormMessage("Could not reach the server. Is the backend running?", "error");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Log In";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StudyFlow AI — Organize Notes, Track Tasks, Boost Productivity</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: "#2563eb",
+          secondary: "#1e40af",
+          accent: "#60a5fa",
+        },
+        fontFamily: {
+          display: ["Poppins", "sans-serif"],
+          body: ["Inter", "sans-serif"],
+        },
+      },
+    },
+  };
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  h1, h2, h3, .font-display { font-family: 'Poppins', sans-serif; }
+  .fade-up { opacity: 0; transform: translateY(16px); animation: fadeUp .7s ease forwards; }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .delay-1 { animation-delay: .1s; } .delay-2 { animation-delay: .2s; } .delay-3 { animation-delay: .3s; }
+</style>
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+    <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 font-display font-bold text-xl text-secondary">
+        <span class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center text-sm">SF</span>
+        StudyFlow <span class="text-primary">AI</span>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+        <li><a href="#features" class="hover:text-primary transition">Features</a></li>
+        <li><a href="#pricing" class="hover:text-primary transition">Pricing</a></li>
+        <li><a href="#testimonials" class="hover:text-primary transition">Testimonials</a></li>
+        <li><a href="#faq" class="hover:text-primary transition">FAQ</a></li>
+      </ul>
+
+      <div class="hidden md:flex items-center gap-3">
+        <a href="login.html" class="text-sm font-medium text-gray-600 hover:text-primary transition">Log In</a>
+        <a href="signup.html" class="bg-primary hover:bg-secondary text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition shadow-sm hover:shadow-md">Sign Up Now</a>
+      </div>
+
+      <button id="menuBtn" class="md:hidden text-gray-700" aria-label="Open menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </button>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 px-6 py-4 space-y-3">
+      <a href="#features" class="block text-gray-600">Features</a>
+      <a href="#pricing" class="block text-gray-600">Pricing</a>
+      <a href="#testimonials" class="block text-gray-600">Testimonials</a>
+      <a href="#faq" class="block text-gray-600">FAQ</a>
+      <a href="login.html" class="block text-gray-600">Log In</a>
+      <a href="signup.html" class="block bg-primary text-white text-center font-semibold px-5 py-2.5 rounded-lg">Sign Up Now</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="pt-40 pb-24 px-6 bg-gradient-to-b from-blue-50 via-white to-white">
+    <div class="max-w-5xl mx-auto text-center">
+      <span class="fade-up inline-block bg-blue-100 text-secondary text-xs font-semibold px-4 py-1.5 rounded-full mb-6">✨ Now with AI-powered task suggestions</span>
+      <h1 class="fade-up delay-1 font-display text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight text-gray-900">
+        Organize Notes, Track Tasks, and <span class="text-primary">Boost Productivity</span> with AI
+      </h1>
+      <p class="fade-up delay-2 mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
+        StudyFlow AI brings your notes, deadlines, and to-do lists into one clean workspace — so you spend less time organizing and more time learning.
+      </p>
+      <div class="fade-up delay-3 mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="signup.html" class="bg-primary hover:bg-secondary text-white font-semibold px-8 py-3.5 rounded-lg transition shadow-md hover:shadow-lg hover:-translate-y-0.5">Get Started — It's Free</a>
+        <a href="#features" class="border border-gray-300 hover:border-primary hover:text-primary text-gray-700 font-semibold px-8 py-3.5 rounded-lg transition">See How It Works</a>
+      </div>
+      <p class="fade-up delay-3 mt-4 text-sm text-gray-400">No credit card required · Free forever plan</p>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="py-24 px-6 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-900">Everything you need to stay on top of coursework</h2>
+        <p class="mt-4 text-gray-600">Three tools, one workspace — built for students who juggle a lot.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="group p-8 rounded-2xl border border-gray-100 hover:border-primary/30 hover:shadow-xl transition">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition">📝</div>
+          <h3 class="font-display font-semibold text-xl mb-2">Smart Notes</h3>
+          <p class="text-gray-600">Capture lecture notes and let AI auto-tag, summarize, and link them to related topics.</p>
+        </div>
+        <div class="group p-8 rounded-2xl border border-gray-100 hover:border-primary/30 hover:shadow-xl transition">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition">✅</div>
+          <h3 class="font-display font-semibold text-xl mb-2">Task Tracking</h3>
+          <p class="text-gray-600">Plan assignments and deadlines on a clean board that adapts to your weekly schedule.</p>
+        </div>
+        <div class="group p-8 rounded-2xl border border-gray-100 hover:border-primary/30 hover:shadow-xl transition">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition">🤖</div>
+          <h3 class="font-display font-semibold text-xl mb-2">AI Study Assistant</h3>
+          <p class="text-gray-600">Get suggested study sessions, flashcards, and reminders based on your upcoming exams.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-24 px-6 bg-gray-50">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-900">Simple, student-friendly pricing</h2>
+        <p class="mt-4 text-gray-600">Start free. Upgrade only when you need more.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl border border-gray-200 p-8">
+          <h3 class="font-display font-semibold text-lg">Free</h3>
+          <p class="mt-2 text-4xl font-bold">$0<span class="text-base font-medium text-gray-400">/mo</span></p>
+          <ul class="mt-6 space-y-3 text-gray-600 text-sm">
+            <li>✓ Up to 50 notes</li>
+            <li>✓ Basic task tracker</li>
+            <li>✓ Email reminders</li>
+          </ul>
+          <a href="signup.html" class="mt-8 block text-center border border-primary text-primary font-semibold py-2.5 rounded-lg hover:bg-blue-50 transition">Start Free</a>
+        </div>
+        <div class="bg-white rounded-2xl border-2 border-primary p-8 relative shadow-xl scale-105">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-semibold px-3 py-1 rounded-full">Most Popular</span>
+          <h3 class="font-display font-semibold text-lg">Pro</h3>
+          <p class="mt-2 text-4xl font-bold">$6<span class="text-base font-medium text-gray-400">/mo</span></p>
+          <ul class="mt-6 space-y-3 text-gray-600 text-sm">
+            <li>✓ Unlimited notes</li>
+            <li>✓ AI study assistant</li>
+            <li>✓ Smart deadline alerts</li>
+          </ul>
+          <a href="signup.html" class="mt-8 block text-center bg-primary text-white font-semibold py-2.5 rounded-lg hover:bg-secondary transition">Start Free Trial</a>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-200 p-8">
+          <h3 class="font-display font-semibold text-lg">Campus</h3>
+          <p class="mt-2 text-4xl font-bold">Custom</p>
+          <ul class="mt-6 space-y-3 text-gray-600 text-sm">
+            <li>✓ For student clubs & cohorts</li>
+            <li>✓ Shared workspaces</li>
+            <li>✓ Priority support</li>
+          </ul>
+          <a href="#" class="mt-8 block text-center border border-gray-300 text-gray-700 font-semibold py-2.5 rounded-lg hover:border-primary hover:text-primary transition">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-24 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-900">Loved by students everywhere</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100">
+          <p class="text-gray-600">"StudyFlow AI helped me stop missing assignment deadlines. The reminders are a lifesaver."</p>
+          <p class="mt-4 font-semibold text-gray-900">— Ananya R., CSE Student</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100">
+          <p class="text-gray-600">"I finally have all my notes in one place instead of five different apps."</p>
+          <p class="mt-4 font-semibold text-gray-900">— Rohit M., ECE Student</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100">
+          <p class="text-gray-600">"The AI suggestions for study sessions actually match my exam schedule. Very useful."</p>
+          <p class="mt-4 font-semibold text-gray-900">— Sneha K., IT Student</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-24 px-6 bg-gray-50">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-900 text-center mb-12">Frequently Asked Questions</h2>
+      <div class="space-y-4" id="faqList">
+        <div class="faq-item bg-white rounded-xl border border-gray-200">
+          <button class="faq-btn w-full text-left px-6 py-4 flex justify-between items-center font-medium">
+            Is StudyFlow AI really free to start?
+            <span class="faq-icon transition-transform">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 pb-4 text-gray-600">Yes — the Free plan gives you up to 50 notes and a basic task tracker with no credit card required.</div>
+        </div>
+        <div class="faq-item bg-white rounded-xl border border-gray-200">
+          <button class="faq-btn w-full text-left px-6 py-4 flex justify-between items-center font-medium">
+            Do I need to verify my email?
+            <span class="faq-icon transition-transform">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 pb-4 text-gray-600">Yes. After signing up, we send a verification link to your email to confirm your account and keep it secure.</div>
+        </div>
+        <div class="faq-item bg-white rounded-xl border border-gray-200">
+          <button class="faq-btn w-full text-left px-6 py-4 flex justify-between items-center font-medium">
+            Can I cancel my Pro plan anytime?
+            <span class="faq-icon transition-transform">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 pb-4 text-gray-600">Absolutely. There are no contracts — you can cancel from your dashboard at any time.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 px-6 bg-gradient-to-r from-primary to-secondary text-white text-center">
+    <h2 class="font-display text-3xl md:text-4xl font-bold">Ready to get organized?</h2>
+    <p class="mt-3 text-blue-100">Join students already using StudyFlow AI to stay on track.</p>
+    <a href="signup.html" class="mt-8 inline-block bg-white text-primary font-semibold px-8 py-3.5 rounded-lg hover:bg-blue-50 transition shadow-lg">Sign Up Now</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-12 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-8">
+      <div>
+        <span class="font-display font-bold text-xl text-white">StudyFlow AI</span>
+        <p class="mt-2 text-sm max-w-xs">Organize notes, track tasks, and boost productivity with AI.</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
+        <div>
+          <h4 class="text-white font-semibold mb-3">Product</h4>
+          <ul class="space-y-2"><li><a href="#features" class="hover:text-white">Features</a></li><li><a href="#pricing" class="hover:text-white">Pricing</a></li></ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-3">Company</h4>
+          <ul class="space-y-2"><li><a href="#" class="hover:text-white">About</a></li><li><a href="#" class="hover:text-white">Contact</a></li></ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-3">Account</h4>
+          <ul class="space-y-2"><li><a href="login.html" class="hover:text-white">Log In</a></li><li><a href="signup.html" class="hover:text-white">Sign Up</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <p class="text-center text-xs mt-10 text-gray-500">© 2026 StudyFlow AI. Built as a student internship project.</p>
+  </footer>
+
+  <script>
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    });
+    document.querySelectorAll(".faq-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const answer = btn.nextElementSibling;
+        const icon = btn.querySelector(".faq-icon");
+        answer.classList.toggle("hidden");
+        icon.textContent = answer.classList.contains("hidden") ? "+" : "−";
+      });
+    });
+  </script>
+</body>
+</html>
